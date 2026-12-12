@@ -1,0 +1,100 @@
+.footer {
+  position: relative;
+  padding-top: clamp(4rem, 7vw, 6rem);
+  border-top: 1px solid var(--hair-gold);
+  background: var(--navy-deep);
+  overflow: clip;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 6rem);
+}
+
+.footer__about {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.footer__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.8rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.05;
+}
+
+.footer__note {
+  max-width: 28rem;
+  font-size: 0.95rem;
+  color: var(--ink-mute);
+}
+
+.footer__index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__index a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  min-height: 44px;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--hair-pearl);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  text-decoration: none;
+  color: var(--ink-soft);
+  transition: color 0.3s, padding-left 0.5s var(--ease-tide);
+}
+
+.footer__index a span {
+  min-width: 2.4rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.footer__index a:hover,
+.footer__index a:focus-visible {
+  color: var(--pearl);
+}
+
+.footer__wordmark {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  font-family: var(--font-brand);
+  font-size: clamp(3rem, 1rem + 14.2vw, 17rem);
+  font-weight: 600;
+  line-height: 0.82;
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--hair-gold);
+}
+
+.footer__legal {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.5rem 2rem;
+  font-family: var(--font-brand);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+@media (max-width: 760px) {
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+}

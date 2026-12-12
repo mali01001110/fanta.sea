@@ -1,0 +1,529 @@
+/* ===================== I · Overture ===================== */
+.hero {
+  position: relative;
+  background: var(--navy-deep);
+}
+
+/* Tall sticky stage (desktop landscape): the page grows; input is never intercepted. */
+.hero--stage {
+  height: 210vh;
+}
+
+.hero--static {
+  height: 100svh;
+  min-height: 600px;
+}
+
+.hero__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 600px;
+  overflow: clip;
+}
+
+.hero--static .hero__sticky {
+  position: relative;
+  height: 100%;
+}
+
+/* ---------- Plate ---------- */
+.hero__plate {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: clip;
+  background: var(--navy-deep);
+  will-change: clip-path;
+}
+
+.hero__cover {
+  position: absolute;
+  inset: 0;
+}
+
+/*
+ * A box with the painting's exact aspect ratio that "covers" the plate around a focus point
+ * (like object-fit: cover + object-position). Halos positioned inside it stay locked to the suns.
+ */
+.hero__zoom {
+  position: absolute;
+  top: 50%;
+  left: 72%;
+  aspect-ratio: 2064 / 1152;
+  width: max(100cqw, calc(100cqh * 1.7917));
+  translate: -72% -50%;
+  /* Zoom is anchored between the two suns, so they never drift out of the closing window. */
+  transform-origin: 84% 18%;
+  --sun-a-x: 80.5%;
+  --sun-a-y: 16.7%;
+  --sun-a-size: 24%;
+  --sun-b-x: 88.8%;
+  --sun-b-y: 20.3%;
+  --sun-b-size: 9%;
+}
+
+.hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__halo {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(255, 244, 214, 0.65) 0%, rgba(243, 207, 131, 0.22) 38%, rgba(243, 207, 131, 0) 70%);
+  opacity: 0.5;
+  transition: opacity 1.4s var(--ease-out);
+  animation: hero-breathe 7s ease-in-out infinite;
+}
+
+.hero__halo--primary {
+  left: var(--sun-a-x);
+  top: var(--sun-a-y);
+  width: var(--sun-a-size);
+}
+
+.hero__halo--secondary {
+  left: var(--sun-b-x);
+  top: var(--sun-b-y);
+  width: var(--sun-b-size);
+  animation-delay: -2.5s;
+}
+
+[data-magic='on'] .hero__halo {
+  opacity: 1;
+}
+
+/* Cyan glints over the painted sea: visible only when the magic is awakened. */
+.hero__glint {
+  position: absolute;
+  left: 0;
+  /* Wider than the plate by one loop so the drift never exposes an edge. */
+  right: -150px;
+  bottom: 0;
+  height: 32%;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background-image:
+    radial-gradient(circle at 12% 40%, rgba(22, 217, 238, 0.95) 0 1px, transparent 3px),
+    radial-gradient(circle at 46% 70%, rgba(242, 250, 255, 0.9) 0 1px, transparent 3px),
+    radial-gradient(circle at 78% 25%, rgba(32, 229, 208, 0.95) 0 1.5px, transparent 3px),
+    radial-gradient(circle at 63% 88%, rgba(22, 217, 238, 0.9) 0 1px, transparent 3px);
+  background-size: 120px 70px, 170px 90px, 210px 80px, 150px 110px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%);
+  mask-image: linear-gradient(180deg, transparent, #000 35%);
+  transition: opacity 1.2s var(--ease-out);
+  animation: hero-glint 9s linear infinite;
+}
+
+[data-magic='on'] .hero__glint {
+  opacity: 0.85;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(3, 15, 44, 0.62) 0%, rgba(3, 15, 44, 0.28) 32%, rgba(3, 15, 44, 0) 56%),
+    linear-gradient(0deg, rgba(3, 15, 44, 0.78) 0%, rgba(3, 15, 44, 0) 34%),
+    linear-gradient(180deg, rgba(3, 15, 44, 0.45) 0%, rgba(3, 15, 44, 0) 18%);
+}
+
+/* ---------- Intro curtain ---------- */
+.hero__curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.hero__leaf {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: var(--navy-deep);
+}
+
+.hero__leaf--top {
+  top: 0;
+  transform-origin: top;
+}
+
+.hero__leaf--bottom {
+  bottom: 0;
+  transform-origin: bottom;
+}
+
+/* ---------- Content ---------- */
+.hero__content {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.25rem, 2.4vh, 2rem);
+  padding-top: var(--nav-h);
+  padding-bottom: clamp(4rem, 9vh, 7rem);
+  pointer-events: none;
+}
+
+.hero__content a,
+.hero__content button {
+  pointer-events: auto;
+}
+
+.hero__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-brand);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero__brand-mark {
+  color: var(--pearl);
+}
+
+.hero__brand-rule {
+  width: 3.5rem;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: -0.025em;
+  color: var(--pearl);
+  max-width: 62vw;
+}
+
+.hero__title-small {
+  font-size: clamp(1.9rem, 1rem + 2.6vw, 3.6rem);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0;
+  margin-bottom: 0.15em;
+  padding-left: 0.08em;
+}
+
+.hero__title-mega {
+  font-size: clamp(4.4rem, 1rem + 10.6vw, 13.5rem);
+}
+
+.hero__foot {
+  display: grid;
+  gap: 1.4rem;
+  justify-items: start;
+  max-width: 40rem;
+}
+
+.hero__tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.7rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.hero__magic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-brand);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.4s var(--ease-out);
+}
+
+.hero__magic svg {
+  transition: transform 0.8s var(--ease-tide), color 0.4s;
+}
+
+.hero__magic:hover,
+.hero__magic.is-on {
+  color: var(--cyan);
+}
+
+.hero__magic.is-on svg {
+  transform: rotate(180deg) scale(1.15);
+}
+
+/* ---------- Princess inset (desktop) ---------- */
+.hero__inset {
+  position: absolute;
+  right: clamp(1.5rem, 4vw, 4.5rem);
+  bottom: clamp(2rem, 6vh, 4.5rem);
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hero__inset-arch {
+  position: relative;
+  display: block;
+  width: clamp(92px, 7.5vw, 128px);
+  aspect-ratio: 2 / 3;
+  border-radius: 999px 999px 3px 3px;
+  overflow: clip;
+  outline: 1px solid var(--hair-gold);
+  outline-offset: 6px;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.8);
+}
+
+.hero__inset-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  transition: transform 1.2s var(--ease-out);
+}
+
+.hero__inset:hover .hero__inset-img {
+  transform: scale(1.08);
+}
+
+.hero__inset-caption {
+  display: grid;
+  gap: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.2;
+  color: var(--pearl);
+}
+
+.hero__inset-caption em {
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.hero__inset-caption small {
+  margin-top: 0.4rem;
+  font-family: var(--font-brand);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+/* ---------- Scroll cue and hand-off ---------- */
+.hero__cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 5;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  min-width: 44px;
+  min-height: 44px;
+  translate: -50% 0;
+  padding: 0.25rem;
+  border: 0;
+  background: none;
+  font-family: var(--font-brand);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.hero__cue svg {
+  animation: hero-cue 2.4s var(--ease-tide) infinite;
+}
+
+.hero__handoff {
+  position: absolute;
+  left: clamp(1.5rem, 6vw, 7rem);
+  top: 50%;
+  z-index: 5;
+  display: grid;
+  gap: 1.5rem;
+  width: 38vw;
+  translate: 0 -50%;
+}
+
+.hero__handoff-mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  font-family: var(--font-brand);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero__handoff-mark span {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hero__handoff-title {
+  display: grid;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 1rem + 3.6vw, 5.4rem);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--pearl);
+}
+
+.hero__handoff-title em {
+  color: var(--gold);
+}
+
+/* ---------- Tall viewports: stacked composition (portrait plate above the text) ---------- */
+@media (max-aspect-ratio: 5/6) {
+  .hero--static {
+    height: auto;
+    min-height: 0;
+  }
+
+  .hero--static .hero__sticky {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+
+  .hero__plate {
+    position: relative;
+    height: 68svh;
+    min-height: 420px;
+  }
+
+  .hero__zoom {
+    left: 50%;
+    aspect-ratio: 1344 / 1800;
+    width: max(100cqw, calc(100cqh * 0.7467));
+    translate: -50% -38%;
+    top: 38%;
+    transform-origin: 50% 30%;
+    --sun-a-x: 67.5%;
+    --sun-a-y: 18.2%;
+    --sun-a-size: 36%;
+    --sun-b-x: 79.8%;
+    --sun-b-y: 24.8%;
+    --sun-b-size: 15%;
+  }
+
+  .hero__scrim {
+    background:
+      linear-gradient(0deg, var(--navy-deep) 0%, rgba(3, 15, 44, 0.55) 18%, rgba(3, 15, 44, 0) 42%),
+      linear-gradient(180deg, rgba(3, 15, 44, 0.5) 0%, rgba(3, 15, 44, 0) 16%);
+  }
+
+  .hero__content {
+    position: relative;
+    inset: auto;
+    margin-top: -5.5rem;
+    padding-top: 0;
+    padding-bottom: clamp(3.5rem, 8vw, 5rem);
+    justify-content: flex-start;
+  }
+
+  .hero__title {
+    max-width: none;
+  }
+
+  .hero__title-mega {
+    font-size: clamp(4.2rem, 1rem + 17vw, 9rem);
+  }
+
+  .hero__cue {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero__actions {
+    width: 100%;
+  }
+
+  .hero__actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@keyframes hero-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes hero-glint {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-120px, 0, 0);
+  }
+}
+
+@keyframes hero-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__halo,
+  .hero__glint,
+  .hero__cue svg {
+    animation: none;
+  }
+}

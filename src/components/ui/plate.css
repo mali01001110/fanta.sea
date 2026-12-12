@@ -1,0 +1,105 @@
+/* ---------- Plate: art-directed image ---------- */
+.plate {
+  position: relative;
+  margin: 0;
+  isolation: isolate;
+}
+
+.plate__reveal,
+.plate__mask {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.plate__mask {
+  overflow: clip;
+  background: var(--navy);
+  box-shadow: var(--shadow-plate);
+}
+
+.plate__inner {
+  position: absolute;
+  inset: 0;
+}
+
+/* Extra bleed so depth travel never reveals an edge. */
+.plate__inner.has-depth {
+  inset: -9% -6%;
+}
+
+.plate__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Shapes */
+.plate--arch .plate__mask {
+  border-radius: 999px 999px 4px 4px;
+}
+
+.plate--porthole .plate__mask {
+  border-radius: 50%;
+}
+
+.plate--tall .plate__mask {
+  border-radius: 2px;
+}
+
+.plate--rect .plate__mask {
+  border-radius: 2px;
+}
+
+/* A soft wave edge along the top and bottom of the plate (SVG mask). */
+.plate--wave .plate__mask {
+  -webkit-mask: var(--mask-wave) center / 100% 100% no-repeat;
+  mask: var(--mask-wave) center / 100% 100% no-repeat;
+  box-shadow: none;
+}
+
+.plate--full .plate__mask {
+  box-shadow: none;
+}
+
+/* Grades: deliberate colour treatments, not decoration. */
+.plate__grade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.plate__grade--navy {
+  background: linear-gradient(180deg, rgba(6, 27, 73, 0.15), rgba(3, 15, 44, 0.65));
+  mix-blend-mode: multiply;
+}
+
+.plate__grade--dusk {
+  background:
+    radial-gradient(80% 60% at 70% 20%, rgba(243, 207, 131, 0.28), transparent 70%),
+    linear-gradient(180deg, rgba(118, 84, 214, 0.32), rgba(3, 15, 44, 0.7));
+  mix-blend-mode: multiply;
+}
+
+.plate__grade--veil {
+  background: linear-gradient(0deg, rgba(3, 15, 44, 0.85) 0%, rgba(3, 15, 44, 0.15) 45%, transparent 70%);
+}
+
+/* Offset gold hairline frame */
+.plate__frame {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  translate: 14px 14px;
+  border: 1px solid var(--hair-gold);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.plate--arch .plate__frame {
+  border-radius: 999px 999px 4px 4px;
+}
+
+.plate--porthole .plate__frame {
+  border-radius: 50%;
+}

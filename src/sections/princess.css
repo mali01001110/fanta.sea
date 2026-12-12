@@ -1,0 +1,307 @@
+/* ===================== III · The Sovereign ===================== */
+.sovereign {
+  background:
+    radial-gradient(70% 60% at 15% 40%, rgba(8, 120, 209, 0.16), transparent 70%),
+    var(--navy-deep);
+  overflow-x: clip;
+}
+
+.sovereign__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2.5rem);
+  align-items: start;
+}
+
+/* ---------- Art ---------- */
+.sovereign__art {
+  position: relative;
+  grid-column: 1 / 7;
+  padding-bottom: 12%;
+}
+
+.sovereign__portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+}
+
+.sovereign__portrait-plate {
+  width: 100%;
+  height: 100%;
+}
+
+.sovereign__annotation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.sovereign__annotation-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sovereign-pulse 2.6s ease-out infinite;
+}
+
+.sovereign__callout {
+  position: absolute;
+  left: 2%;
+  top: 80%;
+  display: grid;
+  padding: 0.6rem 0.9rem;
+  background: var(--scrim-plate);
+  font-family: var(--font-brand);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.sovereign__callout em {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gold);
+}
+
+.sovereign__full {
+  position: absolute;
+  right: -16%;
+  bottom: 0;
+  width: 36%;
+  aspect-ratio: 2 / 3;
+  z-index: 2;
+}
+
+.sovereign__full .plate__img {
+  object-position: 50% 20%;
+}
+
+.sovereign__name {
+  position: absolute;
+  top: 2%;
+  right: -34%;
+  z-index: 3;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 1rem + 12vw, 15rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  color: var(--pearl);
+  text-shadow: 0 10px 60px rgba(3, 15, 44, 0.6);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ---------- Text ---------- */
+.sovereign__text {
+  grid-column: 8 / 13;
+  display: grid;
+  gap: clamp(2.5rem, 4vw, 3.5rem);
+  padding-top: clamp(6rem, 18vh, 12rem);
+}
+
+.sovereign__text .chapter__title {
+  font-size: clamp(2.6rem, 1.4rem + 3.4vw, 5.2rem);
+}
+
+.sovereign__tabs {
+  display: grid;
+  grid-template-columns: minmax(10rem, 0.8fr) minmax(0, 1.6fr);
+  gap: clamp(1.5rem, 2.5vw, 2.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--hair-pearl);
+}
+
+.sovereign__tablist {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+}
+
+.sovereign__tab {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  min-height: 44px;
+  padding: 0.55rem 0 0.55rem 1.1rem;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--ink-mute);
+  cursor: pointer;
+  transition: color 0.35s var(--ease-out);
+}
+
+.sovereign__tab:hover,
+.sovereign__tab.is-active {
+  color: var(--pearl);
+}
+
+.sovereign__tab-line {
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  bottom: 0.55rem;
+  width: 1px;
+  background: var(--gold);
+}
+
+.sovereign__tab-num {
+  min-width: 1.8rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.1rem;
+  color: var(--gold);
+}
+
+.sovereign__tab-label {
+  font-family: var(--font-brand);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.sovereign__panel {
+  min-height: 22rem;
+  outline-offset: 6px;
+}
+
+.sovereign__topic {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.7rem, 1.2rem + 1.2vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.sovereign__body {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.sovereign__body + .sovereign__body {
+  margin-top: 0.9rem;
+}
+
+.sovereign__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sovereign__highlights li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.sovereign__highlights li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  rotate: 45deg;
+  background: var(--gold);
+}
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 999px) {
+  .sovereign__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .sovereign__text {
+    display: contents;
+  }
+
+  .sovereign__text .chapter {
+    order: -1;
+  }
+
+  .sovereign__art {
+    width: min(100%, 34rem);
+    padding-bottom: 30%;
+  }
+
+  .sovereign__full {
+    right: -4%;
+    width: 38%;
+  }
+
+  /* Under the portrait, beside the full-length plate, clear of the Sabu callout. */
+  .sovereign__name {
+    top: auto;
+    bottom: 2%;
+    right: auto;
+    left: 0;
+    font-size: clamp(3.8rem, 1rem + 11vw, 7.5rem);
+  }
+
+  .sovereign__tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .sovereign__tablist {
+    display: flex;
+    gap: 0.25rem 1.25rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+  }
+
+  .sovereign__tab {
+    flex: none;
+    padding-left: 0;
+    padding-bottom: 0.9rem;
+  }
+
+  .sovereign__tab-line {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: 1px;
+  }
+
+  .sovereign__panel {
+    min-height: 0;
+  }
+}
+
+@keyframes sovereign-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sovereign__annotation-pulse {
+    animation: none;
+    opacity: 0;
+  }
+}

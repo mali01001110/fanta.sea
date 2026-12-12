@@ -1,0 +1,101 @@
+/* ===================== VIII · The Crossing ===================== */
+.crossing {
+  position: relative;
+  min-height: 115svh;
+  padding-block: clamp(6rem, 5rem + 6vw, 11rem) clamp(5rem, 8vw, 8rem);
+  background:
+    radial-gradient(70% 50% at 50% 40%, rgba(22, 217, 238, 0.08), transparent 70%),
+    var(--navy-deep);
+  overflow: clip;
+}
+
+.crossing__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.crossing__mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  font-family: var(--font-brand);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.crossing__mark span {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* The ocean painting seen through the letters. */
+.crossing__word {
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 2rem + 30vw, 34rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--gold);
+  background-size: cover;
+  background-position: 50% 60%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transform-origin: 50% 70%;
+  padding-inline: 0.08em;
+  will-change: transform;
+}
+
+/* Gold letters until the ocean painting is attached, then the painting shows through them. */
+.crossing__word.has-art {
+  -webkit-text-fill-color: transparent;
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .crossing__word {
+    -webkit-text-fill-color: currentColor;
+    background: none;
+  }
+}
+
+.crossing__copy {
+  display: grid;
+  justify-items: center;
+  gap: 1.6rem;
+  margin-top: clamp(1rem, 3vw, 2.5rem);
+}
+
+.crossing__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 4rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.crossing__lead {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink-soft);
+}
+
+.crossing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}

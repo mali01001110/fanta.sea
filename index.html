@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#061B49" />
+    <title>FANTA.SEA — Kingdom of the Twin Suns</title>
+    <meta
+      name="description"
+      content="Beyond the ocean lies a kingdom of magic. Explore FANTA.SEA: a siren princess, giant sea serpent guardians, a royal castle and an island beneath two suns."
+    />
+    <meta property="og:title" content="FANTA.SEA — Kingdom of the Twin Suns" />
+    <meta property="og:description" content="Beyond the Ocean Lies a Kingdom of Magic." />
+    <meta property="og:image" content="/images/hero/hero-panorama.webp" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Hero plate preloads, matched to the <picture> sources in src/data/assets.ts. -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero/hero-panorama.webp"
+      imagesrcset="/images/hero/hero-panorama-1376.webp 1376w, /images/hero/hero-panorama.webp 2064w"
+      imagesizes="100vw"
+      media="(min-aspect-ratio: 5/6)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero/hero-panorama-portrait.webp"
+      imagesrcset="/images/hero/hero-panorama-portrait-896.webp 896w, /images/hero/hero-panorama-portrait-1080.webp 1080w, /images/hero/hero-panorama-portrait.webp 1344w"
+      imagesizes="(max-width: 480px) 92vw, 100vw"
+      media="(max-aspect-ratio: 5/6)"
+      fetchpriority="high"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>FANTA.SEA needs JavaScript for its illustrated chapters. Beyond the ocean lies a kingdom of magic.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

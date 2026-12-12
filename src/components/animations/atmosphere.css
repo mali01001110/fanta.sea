@@ -1,0 +1,75 @@
+/* ---------- Particles ---------- */
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particles__mote {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: 0 0 10px 2px currentColor;
+  will-change: transform, opacity;
+}
+
+/* ---------- Mist ---------- */
+.mist {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.mist__bank {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  filter: blur(6px);
+  will-change: transform;
+}
+
+.mist__bank--1 {
+  width: 46vw;
+  height: 14vw;
+  top: 8%;
+  left: -10%;
+  opacity: 0.35;
+  animation: mist-drift 70s linear infinite;
+}
+
+.mist__bank--2 {
+  width: 34vw;
+  height: 10vw;
+  top: 22%;
+  left: 30%;
+  opacity: 0.25;
+  animation: mist-drift 95s linear infinite reverse;
+}
+
+.mist__bank--3 {
+  width: 60vw;
+  height: 18vw;
+  bottom: 10%;
+  left: 20%;
+  opacity: 0.22;
+  animation: mist-drift 120s linear infinite;
+}
+
+@keyframes mist-drift {
+  0% {
+    transform: translate3d(-8vw, 0, 0);
+  }
+  50% {
+    transform: translate3d(8vw, -1vw, 0);
+  }
+  100% {
+    transform: translate3d(-8vw, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mist__bank {
+    animation: none;
+  }
+}

@@ -1,0 +1,50 @@
+/* ---------- RevealText: masked word rise ---------- */
+.reveal-text__lines {
+  display: block;
+}
+
+.reveal-text__line {
+  display: block;
+}
+
+.reveal-text__mask {
+  display: inline-block;
+  overflow: clip;
+  /* Room for descenders and italic overhang inside the mask. */
+  padding: 0.04em 0.08em 0.12em;
+  margin: -0.04em -0.08em -0.12em;
+  vertical-align: top;
+}
+
+.reveal-text__mask + .reveal-text__mask {
+  margin-left: 0.18em;
+}
+
+.reveal-text__word {
+  display: inline-block;
+  will-change: transform;
+}
+
+.reveal-text__word.is-em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+/* ---------- ClipReveal ---------- */
+.clip-reveal {
+  position: relative;
+}
+
+.clip-reveal__clip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  border-radius: inherit;
+}
+
+.clip-reveal__settle {
+  width: 100%;
+  height: 100%;
+}

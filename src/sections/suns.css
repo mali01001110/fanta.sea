@@ -1,0 +1,339 @@
+/* ===================== VII · The Hour of Two Suns ===================== */
+.hour {
+  position: relative;
+  background: var(--navy-deep);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.hour__stage {
+  position: relative;
+  height: 108svh;
+  min-height: 640px;
+  overflow: clip;
+}
+
+.hour__sky {
+  position: absolute;
+  inset: -6% 0;
+  container-type: size;
+}
+
+/*
+ * Cover box with the painting's aspect, centred between the two suns. Its width is capped at
+ * 270% of the stage so the visible window always spans 37% of the painting: both suns
+ * (at 49.7% and 73.2%) stay in frame at every viewport. On tall screens the capped box no longer
+ * fills the height, so its lower edge fades into the page instead of ending on a hard line.
+ */
+.hour__cover {
+  position: absolute;
+  top: 0;
+  left: 61.5%;
+  aspect-ratio: 1755 / 877;
+  width: min(max(100cqw, calc(100cqh * 2.0011)), 270cqw);
+  translate: -61.5% 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 99%);
+  mask-image: linear-gradient(180deg, #000 72%, transparent 99%);
+}
+
+.hour__layer {
+  position: absolute;
+  inset: 0;
+}
+
+.hour__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hour__tint {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: soft-light;
+}
+
+.hour__halo {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 246, 220, 0.7) 0%, rgba(243, 207, 131, 0.25) 36%, rgba(243, 207, 131, 0) 70%);
+  animation: hour-breathe 6s ease-in-out infinite;
+}
+
+.hour__halo--primary {
+  left: 49.7%;
+  top: 21.4%;
+  width: 24%;
+}
+
+.hour__halo--secondary {
+  left: 73.2%;
+  top: 33.3%;
+  width: 8%;
+  animation-delay: -2s;
+}
+
+.hour__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(3, 15, 44, 0.7) 0%, rgba(3, 15, 44, 0.25) 34%, rgba(3, 15, 44, 0) 55%),
+    linear-gradient(0deg, var(--navy-deep) 0%, rgba(3, 15, 44, 0) 30%),
+    linear-gradient(180deg, var(--navy-deep) 0%, rgba(3, 15, 44, 0) 14%);
+}
+
+.hour__content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+  height: 100%;
+  padding-top: var(--nav-h);
+  padding-bottom: 14vh;
+}
+
+.hour__mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  font-family: var(--font-brand);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hour__mark span {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hour__title {
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 1rem + 8.2vw, 11rem);
+  font-weight: 300;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  color: var(--pearl);
+}
+
+.hour__title .reveal-text__line {
+  white-space: nowrap;
+}
+
+.hour__title .reveal-text__word.is-em {
+  font-style: italic;
+}
+
+.hour__lead {
+  max-width: 28rem;
+  font-size: var(--fs-lead);
+  color: var(--ink-soft);
+}
+
+.hour__legend {
+  position: absolute;
+  right: clamp(1.25rem, 4vw, 4rem);
+  bottom: 12%;
+  z-index: 2;
+  display: grid;
+  gap: 0.4rem;
+  font-family: var(--font-brand);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.hour__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hour__dot {
+  display: inline-block;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffaf0, var(--gold) 70%);
+}
+
+.hour__dot--lg {
+  width: 12px;
+  height: 12px;
+}
+
+.hour__dot--sm {
+  width: 6px;
+  height: 6px;
+  margin-inline: 3px;
+}
+
+/* ---------- Dial ---------- */
+.hour__dial {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1.75rem;
+  margin-top: -9svh;
+}
+
+.hour__options {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.hour__track {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--hair-gold);
+}
+
+.hour__option {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0 1rem 0 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--ink-mute);
+  cursor: pointer;
+  transition: color 0.4s var(--ease-out);
+}
+
+.hour__option:hover,
+.hour__option.is-active {
+  color: var(--pearl);
+}
+
+.hour__stop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  margin-bottom: 0.6rem;
+}
+
+.hour__stop::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--navy-deep);
+  border: 1px solid var(--gold);
+}
+
+.hour__marker {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 24px rgba(243, 207, 131, 0.7);
+}
+
+.hour__option-hour {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1rem + 1.4vw, 2.4rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.hour__option-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-brand);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.hour__description {
+  min-height: 3.4em;
+  max-width: 36rem;
+  color: var(--ink-soft);
+}
+
+.hour__description span {
+  display: block;
+}
+
+/* Tall viewports: the capped sky band is shorter than the screen, so the stage follows it. */
+@media (max-aspect-ratio: 5/6) {
+  .hour__stage {
+    height: 84svh;
+  }
+}
+
+/* ---------- Mobile: shorter stage so both suns stay in frame ---------- */
+@media (max-width: 720px) {
+  .hour__stage {
+    height: 78svh;
+    min-height: 520px;
+  }
+
+  .hour__content {
+    align-content: end;
+    padding-bottom: 14%;
+  }
+
+  .hour__title {
+    max-width: none;
+  }
+
+  .hour__scrim {
+    background:
+      linear-gradient(0deg, var(--navy-deep) 0%, rgba(3, 15, 44, 0.6) 30%, rgba(3, 15, 44, 0) 60%),
+      linear-gradient(180deg, var(--navy-deep) 0%, rgba(3, 15, 44, 0) 14%);
+  }
+
+  .hour__legend {
+    top: calc(var(--nav-h) + 0.5rem);
+    bottom: auto;
+  }
+
+  .hour__dial {
+    margin-top: 1rem;
+  }
+
+  .hour__option-label {
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+@keyframes hour-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hour__halo {
+    animation: none;
+  }
+}

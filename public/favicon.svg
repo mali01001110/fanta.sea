@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>FANTA.SEA</title>
+  <defs>
+    <radialGradient id="s" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFAF0"/>
+      <stop offset="100%" stop-color="#F3CF83"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#16D9EE"/>
+      <stop offset="100%" stop-color="#0878D1"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#061B49"/>
+  <circle cx="26" cy="27" r="12" fill="url(#s)"/>
+  <circle cx="46" cy="17" r="5.5" fill="url(#s)"/>
+  <path d="M6 46c6-4 10-4 16 0s10 4 16 0 10-4 16 0 6 2 6 2v10H6z" fill="url(#sea)"/>
+</svg>

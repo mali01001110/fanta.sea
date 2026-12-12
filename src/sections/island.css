@@ -1,0 +1,266 @@
+/* ===================== II · The Isle ===================== */
+.isle {
+  position: relative;
+  background: var(--navy-deep);
+}
+
+/* ---------- Stage (desktop) ---------- */
+.isle__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+
+.isle__track {
+  display: flex;
+  align-items: center;
+  gap: clamp(4rem, 7vw, 9rem);
+  width: max-content;
+  height: 100%;
+  padding: calc(var(--nav-h) + 2vh) 7vw 6vh;
+  will-change: transform;
+}
+
+.isle__intro {
+  flex: none;
+  display: grid;
+  gap: 2.5rem;
+  width: min(34vw, 34rem);
+}
+
+.isle__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-brand);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.isle__hint svg {
+  animation: isle-nudge 2.4s var(--ease-tide) infinite;
+}
+
+.isle__outro {
+  flex: none;
+  display: grid;
+  width: 30vw;
+  font-size: var(--fs-display);
+  font-weight: 300;
+  line-height: 0.95;
+  color: var(--ink-soft);
+}
+
+.isle__outro em {
+  color: var(--gold);
+}
+
+.isle__meter {
+  position: absolute;
+  left: 7vw;
+  right: 7vw;
+  bottom: 3.5vh;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-family: var(--font-brand);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.isle__meter-track {
+  flex: 1;
+  height: 1px;
+  background: var(--hair-pearl);
+}
+
+.isle__meter-fill {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transform-origin: left;
+}
+
+/* ---------- Plates ---------- */
+.isle-plate {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+}
+
+.isle-plate__num {
+  position: absolute;
+  top: -0.42em;
+  left: -0.3em;
+  z-index: -1;
+  font-size: clamp(6rem, 11vw, 12rem);
+}
+
+.isle-plate__media {
+  flex: none;
+}
+
+.isle-plate__text {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 0.8rem;
+  width: 17rem;
+  margin-left: -3.25rem;
+  padding-bottom: 1.5rem;
+}
+
+.isle-plate__title {
+  font-size: clamp(2.2rem, 1.4rem + 2.2vw, 3.6rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 0.95;
+  color: var(--pearl);
+  text-shadow: 0 2px 24px rgba(3, 15, 44, 0.85);
+}
+
+.isle-plate__blurb {
+  padding-left: 3.25rem;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.isle-plate__text .btn--link {
+  justify-self: start;
+  margin-left: 3.25rem;
+}
+
+/* Stage sizes: each plate has its own proportion and vertical position. */
+.isle--stage .isle-plate--0 .isle-plate__media {
+  width: 25vw;
+  height: 66vh;
+}
+
+.isle--stage .isle-plate--1 {
+  align-self: flex-end;
+}
+
+.isle--stage .isle-plate--1 .isle-plate__media {
+  width: 40vw;
+  height: 46vh;
+}
+
+.isle--stage .isle-plate--2 {
+  align-self: flex-start;
+  margin-top: 4vh;
+}
+
+.isle--stage .isle-plate--2 .isle-plate__media {
+  width: 24vw;
+  height: 54vh;
+}
+
+.isle--stage .isle-plate--3 .isle-plate__media {
+  width: min(30vw, 58vh);
+  aspect-ratio: 1;
+}
+
+.isle--stage .isle-plate--4 .isle-plate__media {
+  width: 21vw;
+  height: 72vh;
+}
+
+.isle--stage .isle-plate--5 {
+  align-self: flex-end;
+}
+
+.isle--stage .isle-plate--5 .isle-plate__media {
+  width: 38vw;
+  height: 40vh;
+}
+
+/* ---------- Static strip (mobile, tablet, reduced motion) ---------- */
+.isle--static .chapter {
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.isle__strip {
+  display: flex;
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: clamp(1.25rem, 3vw, 3.5rem);
+  padding: 2.5rem clamp(1.25rem, 3vw, 3.5rem) 1.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hair-gold) transparent;
+}
+
+.isle__strip:focus-visible {
+  outline-offset: -4px;
+}
+
+.isle--static .isle-plate {
+  flex: 0 0 min(80vw, 30rem);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.25rem;
+  scroll-snap-align: start;
+}
+
+.isle--static .isle-plate__media {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+.isle--static .isle-plate--1 .isle-plate__media {
+  aspect-ratio: 4 / 3;
+  margin-top: 18%;
+}
+
+.isle--static .isle-plate--5 .isle-plate__media {
+  aspect-ratio: 4 / 3;
+  margin-top: 18%;
+}
+
+.isle--static .isle-plate--3 .isle-plate__media {
+  aspect-ratio: 1;
+  margin-top: 10%;
+}
+
+.isle--static .isle-plate__num {
+  font-size: 5.5rem;
+  top: -2.2rem;
+}
+
+.isle--static .isle-plate__text {
+  width: auto;
+  margin-left: 0;
+  padding: 0;
+}
+
+.isle--static .isle-plate__blurb,
+.isle--static .isle-plate__text .btn--link {
+  padding-left: 0;
+  margin-left: 0;
+}
+
+@keyframes isle-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .isle__hint svg {
+    animation: none;
+  }
+}
