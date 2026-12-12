@@ -10,6 +10,26 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   background: var(--navy-deep);
+  scrollbar-color: var(--electric) var(--navy-deep);
+}
+
+/* Fallback for WebKit browsers without scrollbar-color (Chrome 121+ uses the rule above). */
+html::-webkit-scrollbar {
+  width: 12px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--navy-deep);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--electric);
+  border: 3px solid var(--navy-deep);
+  border-radius: var(--radius-pill);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--ocean);
 }
 
 @media (prefers-reduced-motion: reduce) {
